@@ -1,0 +1,410 @@
+:root {
+    --bg-color1: #212529;
+    --bg-color2: #2a2b2d;
+    --aqi-1: #d4e157;
+    --aqi-2: #ffee58;
+    --aqi-3: #ffca28;
+    --aqi-4: #ff7043;
+    --aqi-5: #ef5350;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.tagline {
+    color: #ccc;
+    font-size: 14px;
+    margin-top: 4px;
+}
+body {
+    min-height: 100vh;
+    color: #fff;
+    font-family: sans-serif;
+
+    /* Default background */
+    background: #212529;
+
+    /* For weather wallpapers */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    transition: background-image 0.8s ease;
+}
+body.clear {
+    background-image: url("images/clear.jpg");
+}
+
+body.clouds {
+    background-image: url("images/cloud.jpg");
+}
+
+body.rain {
+    background-image: url("images/rainy.jpg");
+}
+
+body.storm {
+    background-image: url("images/storm.jpg");
+}
+
+body.snow {
+    background-image: url("images/snow.jpg");
+}
+
+body.mist {
+    background-image: url("images/mist.jpg");
+}
+
+hr {
+    margin-bottom: 10px;
+}
+
+/* Header */
+.header {
+    position: sticky;
+    top: 0;
+    background-color: var(--bg-color1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 15px 0;
+}
+
+/* Input */
+.header #city_input {
+    background-color: var(--bg-color2);
+    border: none;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 25px;
+    color: #fff;
+}
+
+/* Search Button */
+.header #searchBtn {
+    border: none;
+    font-size: 16px;
+    padding: 12px;
+    border-radius: 25px;
+    background-color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.header #searchBtn:hover {
+    background-color: #e2e2e2;
+}
+
+/* Location Button */
+.header #locationBtn {
+    border: none;
+    font-size: 16px;
+    padding: 12px;
+    border-radius: 25px;
+    background-color: #fd7e14;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.header #locationBtn:hover {
+    opacity: 0.9;
+}
+
+/* Card */
+.card{
+    background:rgba(0,0,0,.35);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:0 8px 30px rgba(0,0,0,.3);
+}
+
+.card p {
+    font-size: 14px;
+    color: #999;
+}
+
+.card h2 {
+    font-size: 32px;
+    font-weight: 500;
+}
+
+/* Weather Data Grid */
+.weather-data {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* Responsive Grid */
+.weather-left {
+    grid-column: span 1;
+}
+
+.current-weather {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.current-weather .details h2 {
+    margin: 7px 0;
+}
+
+.current-weather .details p {
+    color: #fff;
+}
+
+.card-footer p {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.forecast-item {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    place-items: center;
+    margin-bottom: 15px;
+}
+
+.icon-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.weather-right {
+    grid-column: span 3;
+}
+
+.weather-right h2 {
+    margin-bottom: 10px;
+}
+
+.Highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.card-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.air-index {
+    color: #000;
+    padding: 5px 10px;
+    border-radius: 15px;
+}
+
+.air-indices {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.air-indices i {
+    grid-column: span 4;
+    justify-self: center;
+    margin-bottom: 10px;
+    color: #9ecfff;
+}
+
+.item p {
+    font-size: 14px;
+    color: #ccc;
+    margin-bottom: 5px;
+}
+
+.item h2 {
+    font-size: 18px;
+    color: #fff;
+}
+
+.sunrise-sunset {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.sunrise-sunset .item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sunrise-sunset .item h2 {
+    margin-top: 15px;
+}
+
+.card-item {
+    display: flex;
+    justify-content: space-between;
+}
+
+.box {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.hourly-forecast {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    column-gap: 10px;
+}
+
+.hourly-forecast .card {
+    text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 1100px) {
+    .weather-data {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .weather-right {
+        grid-column: span 2;
+    }
+
+    .hourly-forecast {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .weather-data {
+        grid-template-columns: 1fr;
+    }
+
+    .weather-left, .weather-right {
+        grid-column: span 1;
+    }
+
+    .box {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hourly-forecast {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .Highlights {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .weather-data {
+        grid-template-columns: 1fr;
+    }
+
+    .box {
+        grid-template-columns: 1fr;
+    }
+
+    .hourly-forecast {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #city_input {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.weather-left .card {
+    margin-top: 40px;
+}
+/* --------------------------------------
+   PURE GOLD PREMIUM LOOK FOR "NOW" SECTION
+-------------------------------------- */
+
+
+.current-weather .details h2 {
+  color: #ffb300; /* Gold temp text */
+  background: none;
+  -webkit-text-fill-color: #ffb300;
+}
+
+.current-weather .details p {
+  color: #ffe9a3; /* Slightly soft gold tone for description */
+}
+
+.weather-icon img {
+  filter: drop-shadow(0 0 8px rgba(255, 179, 0, 0.6));
+}
+
+.card-footer p {
+  color: #ffb300;
+}
+
+.card-footer i {
+  color: #ffb300;
+}
+/* ---------------------------------------
+   🌤️ Premium Gold Cloud Icons for Forecast
+---------------------------------------- */
+.gold-cloud {
+  filter: drop-shadow(0 0 8px rgba(255, 179, 0, 0.6)) 
+          sepia(80%) saturate(200%) hue-rotate(-20deg) brightness(1.2);
+  transition: all 0.3s ease;
+}
+
+.gold-cloud:hover {
+  filter: drop-shadow(0 0 15px rgba(255, 179, 0, 0.9)) 
+          sepia(100%) saturate(250%) hue-rotate(-20deg) brightness(1.3);
+  transform: scale(1.05);
+}
+
+/* ================================
+   Dynamic Weather Backgrounds
+================================ */
+
+body {
+    transition: background 0.8s ease;
+}
+
+/* Clear Sky */
+body.clear{
+    background-image: url("images/clear.jpg");
+}
+
+body.clouds{
+    background-image: url("images/cloud.jpg");
+}
+
+body.rain{
+    background-image: url("images/rainy.jpg");
+}
+
+body.storm{
+    background-image: url("images/storm.jpg");
+}
+
+body.snow{
+    background-image: url("images/snow.jpg");
+}
+
+body.mist{
+    background-image: url("images/mist.jpg");
+}
+
+body.default{
+    background-image: url("images/night.jpg");
+}
